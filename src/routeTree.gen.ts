@@ -10,33 +10,104 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesFinancialServicesRouteImport } from './routes/services/financial-services'
+import { Route as ServicesLogisticsRouteImport } from './routes/services/logistics'
+import { Route as ServicesRecruitmentRouteImport } from './routes/services/recruitment'
+import { Route as ServicesTelecommunicationsRouteImport } from './routes/services/telecommunications'
+import { Route as ServicesToursTravelRouteImport } from './routes/services/tours-travel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesFinancialServicesRoute =
+  ServicesFinancialServicesRouteImport.update({
+    id: '/services/financial-services',
+    path: '/services/financial-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesLogisticsRoute = ServicesLogisticsRouteImport.update({
+  id: '/services/logistics',
+  path: '/services/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRecruitmentRoute = ServicesRecruitmentRouteImport.update({
+  id: '/services/recruitment',
+  path: '/services/recruitment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesTelecommunicationsRoute =
+  ServicesTelecommunicationsRouteImport.update({
+    id: '/services/telecommunications',
+    path: '/services/telecommunications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesToursTravelRoute = ServicesToursTravelRouteImport.update({
+  id: '/services/tours-travel',
+  path: '/services/tours-travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/services/financial-services': typeof ServicesFinancialServicesRoute
+  '/services/logistics': typeof ServicesLogisticsRoute
+  '/services/recruitment': typeof ServicesRecruitmentRoute
+  '/services/telecommunications': typeof ServicesTelecommunicationsRoute
+  '/services/tours-travel': typeof ServicesToursTravelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/services/financial-services': typeof ServicesFinancialServicesRoute
+  '/services/logistics': typeof ServicesLogisticsRoute
+  '/services/recruitment': typeof ServicesRecruitmentRoute
+  '/services/telecommunications': typeof ServicesTelecommunicationsRoute
+  '/services/tours-travel': typeof ServicesToursTravelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/services/financial-services': typeof ServicesFinancialServicesRoute
+  '/services/logistics': typeof ServicesLogisticsRoute
+  '/services/recruitment': typeof ServicesRecruitmentRoute
+  '/services/telecommunications': typeof ServicesTelecommunicationsRoute
+  '/services/tours-travel': typeof ServicesToursTravelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/services/financial-services'
+    | '/services/logistics'
+    | '/services/recruitment'
+    | '/services/telecommunications'
+    | '/services/tours-travel'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/services/financial-services'
+    | '/services/logistics'
+    | '/services/recruitment'
+    | '/services/telecommunications'
+    | '/services/tours-travel'
+  id:
+    | '__root__'
+    | '/'
+    | '/services/financial-services'
+    | '/services/logistics'
+    | '/services/recruitment'
+    | '/services/telecommunications'
+    | '/services/tours-travel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServicesFinancialServicesRoute: typeof ServicesFinancialServicesRoute
+  ServicesLogisticsRoute: typeof ServicesLogisticsRoute
+  ServicesRecruitmentRoute: typeof ServicesRecruitmentRoute
+  ServicesTelecommunicationsRoute: typeof ServicesTelecommunicationsRoute
+  ServicesToursTravelRoute: typeof ServicesToursTravelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +119,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/financial-services': {
+      id: '/services/financial-services'
+      path: '/services/financial-services'
+      fullPath: '/services/financial-services'
+      preLoaderRoute: typeof ServicesFinancialServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/logistics': {
+      id: '/services/logistics'
+      path: '/services/logistics'
+      fullPath: '/services/logistics'
+      preLoaderRoute: typeof ServicesLogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/recruitment': {
+      id: '/services/recruitment'
+      path: '/services/recruitment'
+      fullPath: '/services/recruitment'
+      preLoaderRoute: typeof ServicesRecruitmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/telecommunications': {
+      id: '/services/telecommunications'
+      path: '/services/telecommunications'
+      fullPath: '/services/telecommunications'
+      preLoaderRoute: typeof ServicesTelecommunicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/tours-travel': {
+      id: '/services/tours-travel'
+      path: '/services/tours-travel'
+      fullPath: '/services/tours-travel'
+      preLoaderRoute: typeof ServicesToursTravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServicesFinancialServicesRoute: ServicesFinancialServicesRoute,
+  ServicesLogisticsRoute: ServicesLogisticsRoute,
+  ServicesRecruitmentRoute: ServicesRecruitmentRoute,
+  ServicesTelecommunicationsRoute: ServicesTelecommunicationsRoute,
+  ServicesToursTravelRoute: ServicesToursTravelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

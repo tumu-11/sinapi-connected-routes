@@ -1,0 +1,47 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { BrandMark } from "./brand";
+import { contactDetails, services } from "@/lib/content";
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-hero text-hero-foreground">
+      <div className="container-site py-14 md:py-20">
+        <div className="grid gap-12 border-b border-hero-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.1fr]">
+          <div>
+            <Link to="/" className="inline-flex items-center gap-3 rounded-md" aria-label="SINAPI home"><BrandMark className="size-12 text-primary" /><span className="font-display text-3xl">SINAPI <em className="text-gold">Company</em></span></Link>
+            <p className="mt-5 max-w-xs text-sm leading-7 text-hero-muted">Different needs. Different journeys. One connected multiservice company in Burundi.</p>
+            <div className="mt-6 flex gap-3">
+              <a href={contactDetails.instagram} target="_blank" rel="noreferrer" className="grid size-11 place-items-center rounded-full border border-hero-foreground/20 transition-colors hover:bg-hero-foreground/10" aria-label="SINAPI on Instagram"><Instagram className="size-4" /></a>
+              <a href={contactDetails.facebook} target="_blank" rel="noreferrer" className="grid size-11 place-items-center rounded-full border border-hero-foreground/20 transition-colors hover:bg-hero-foreground/10" aria-label="SINAPI on Facebook"><Facebook className="size-4" /></a>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-xs font-bold tracking-[0.18em] text-gold uppercase">Explore</h2>
+            <ul className="mt-5 space-y-3 text-sm text-hero-muted">
+              <li><Link className="inline-flex min-h-8 items-center hover:text-hero-foreground" to="/about">About SINAPI</Link></li>
+              <li><Link className="inline-flex min-h-8 items-center hover:text-hero-foreground" to="/network">Our network</Link></li>
+              <li><Link className="inline-flex min-h-8 items-center hover:text-hero-foreground" to="/partners">Partners</Link></li>
+              <li><Link className="inline-flex min-h-8 items-center hover:text-hero-foreground" to="/contact">Contact</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-xs font-bold tracking-[0.18em] text-gold uppercase">Services</h2>
+            <ul className="mt-5 space-y-3 text-sm text-hero-muted">
+              {services.map((service) => <li key={service.id}><Link className="inline-flex min-h-8 items-center hover:text-hero-foreground" to={service.route}>{service.name}</Link></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-xs font-bold tracking-[0.18em] text-gold uppercase">Find your route</h2>
+            <ul className="mt-5 space-y-4 text-sm text-hero-muted">
+              <li><a href={contactDetails.phoneHref} className="flex min-h-11 items-center gap-3 hover:text-hero-foreground"><Phone className="size-4 shrink-0 text-gold" />{contactDetails.phone}</a></li>
+              <li><a href={`mailto:${contactDetails.email}`} className="flex min-h-11 items-center gap-3 break-all hover:text-hero-foreground"><Mail className="size-4 shrink-0 text-gold" />{contactDetails.email}</a></li>
+              <li><a href={contactDetails.map} target="_blank" rel="noreferrer" className="flex items-start gap-3 leading-6 hover:text-hero-foreground"><MapPin className="mt-1 size-4 shrink-0 text-gold" /><span>{contactDetails.address}</span><ArrowUpRight className="mt-1 size-3 shrink-0" /></a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="flex flex-col gap-3 pt-6 text-xs leading-5 text-hero-muted sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} SINAPI Company. All rights reserved.</p><p>Connected routes · Built around your needs</p></div>
+      </div>
+    </footer>
+  );
+}

@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Use TanStack Start file routes, shared content in `src/lib/content.ts`, and reusable brand/service components; the site has many pages but one consistent connected-routes system.
+- Keep all service facts and [TO CONFIRM] content in the central content module so public claims stay consistent across pages.
+- Store enquiries in Lovable Cloud through a validated server function; browser code never receives private submission data.
+
