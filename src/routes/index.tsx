@@ -1,23 +1,50 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowDown, ArrowUpRight, Clock3, Compass, Facebook, Instagram, Layers3, MapPin } from "lucide-react";
+import { RouteMap } from "@/components/route-map";
+import { TactileLink } from "@/components/tactile-link";
+import { ServiceChapters } from "@/components/service-chapters";
+import { Reveal } from "@/components/reveal";
+import { contactDetails, pageMeta } from "@/lib/content";
+import { useLanguage } from "@/lib/language";
+import office from "@/assets/sinapi-travel-staff.webp.asset.json";
+import waterfall from "@/assets/karera-waterfalls.webp.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export const Route = createFileRoute("/")({ component: HomePage, head: () => ({ meta: pageMeta("Connected routes", "Travel, logistics, financial services, telecommunications and recruitment — connected through SINAPI Company in Burundi.") }) });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+function HomePage() {
+  const { language, t } = useLanguage();
+  const c = (en: string, fr: string) => language === "fr" ? fr : en;
+  const reduced = useReducedMotion();
+  return <>
+    <section className="relative overflow-hidden bg-hero text-hero-foreground">
+      <div className="absolute -left-28 top-20 size-96 rounded-full border border-hero-foreground/5" aria-hidden="true" />
+      <div className="container-site relative grid items-center gap-10 pb-10 pt-12 md:pt-16 lg:min-h-[740px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:py-16">
+        <div className="relative z-10">
+          <motion.div initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="mb-7 inline-flex items-center gap-3 rounded-full border border-hero-foreground/15 px-4 py-2"><span className="size-1.5 rounded-full bg-gold" /><span className="text-[10px] font-bold tracking-[0.2em] text-hero-muted uppercase">{c("Different services. One SINAPI.", "Différents services. Un seul SINAPI.")}</span></motion.div>
+          <motion.h1 initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: reduced ? 0 : 0.05 }} className="max-w-xl font-display text-[clamp(3.7rem,6.1vw,6.2rem)] leading-[0.95] tracking-[-0.025em]">{c("Life takes", "La vie vous")}<br />{c("many routes.", "ouvre des chemins.")}<br /><em className="text-gold">{c("We connect them.", "Nous les relions.")}</em></motion.h1>
+          <motion.p initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: reduced ? 0 : 0.16 }} className="mt-7 max-w-[26rem] text-base leading-8 text-hero-muted">{c("From your next journey to your everyday needs. Travel, logistics, finance, telecom and recruitment — brought together by SINAPI.", "De votre prochain voyage à vos besoins quotidiens. Voyage, logistique, finance, télécom et recrutement — réunis par SINAPI.")}</motion.p>
+          <motion.div initial={reduced ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: reduced ? 0 : 0.28 }} className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5"><TactileLink to="/contact" variant="secondary" arrow>{c("Let’s find your route", "Trouvons votre chemin")}</TactileLink><Link to="/services" className="flex min-h-12 items-center gap-2 text-sm font-semibold text-hero-foreground">{t("Explore our services")}<ArrowUpRight className="size-4 text-gold" /></Link></motion.div>
+          <div className="mt-10 flex items-center gap-3 border-t border-hero-foreground/15 pt-5 text-xs text-hero-muted"><MapPin className="size-3.5 text-gold" /><span>{c("Rooted in Burundi. Connected to your needs.", "Ancrés au Burundi. Connectés à vos besoins.")}</span></div>
+        </div>
+        <div className="relative"><div className="mb-4 flex items-center justify-between px-2 text-[9px] font-bold tracking-[0.19em] text-hero-muted uppercase"><span>01 — {c("The SINAPI connection", "La connexion SINAPI")}</span><span>{c("Choose a destination", "Choisissez un service")}</span></div><RouteMap /><p className="mt-4 text-center text-[10px] tracking-wider text-hero-muted">{c("Touch a destination to explore its route.", "Touchez un service pour découvrir son chemin.")}</p></div>
+      </div>
+      <div className="border-t border-hero-foreground/10"><div className="container-site flex items-center justify-between gap-4 py-4 text-[10px] font-bold tracking-[0.2em] text-hero-muted uppercase"><span>{c("Five services. One connected company.", "Cinq services. Une entreprise connectée.")}</span><a href="#our-services" className="flex min-h-8 items-center gap-2">{c("Discover the routes", "Découvrez les chemins")}<ArrowDown className="size-3.5 text-gold" /></a></div></div>
+    </section>
+
+    <section id="our-services" className="container-site flex flex-col gap-5 pb-12 pt-16 md:flex-row md:items-end md:justify-between md:pt-24"><Reveal><p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">{c("The connected services", "Nos services connectés")}</p><h2 className="mt-4 font-display text-5xl leading-[1.05] sm:text-6xl">{c("A route for every", "Un chemin pour chaque")}<br /><em>{c("kind of need.", "besoin.")}</em></h2></Reveal><p className="max-w-sm text-sm leading-7 text-muted-foreground">{c("Not one-size-fits-all. Five distinct services, each with its own expertise and a clear way to reach the right team.", "Pas de solution universelle. Cinq services distincts, chacun avec son expertise et un accès clair à la bonne équipe.")}</p></section>
+    <ServiceChapters />
+
+    <section className="border-t bg-secondary/30"><div className="container-site grid gap-10 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr]"><Reveal><p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">{c("Why SINAPI", "Pourquoi SINAPI")}</p><h2 className="mt-4 font-display text-5xl leading-tight">{c("Many services.", "Plusieurs services.")}<br /><em>{c("A simpler starting point.", "Un départ plus simple.")}</em></h2></Reveal><div className="space-y-0">{[
+      { Icon: Layers3, title: c("Several services, one company", "Plusieurs services, une entreprise"), text: c("The existing SINAPI portfolio brings travel, logistics, financial services, wholesale recharge cards and recruitment together.", "SINAPI réunit le voyage, la logistique, les services financiers, les cartes de recharge en gros et le recrutement.") },
+      { Icon: Clock3, title: c("Published extended availability", "Une disponibilité étendue"), text: c("Travel and financial pages list service points open 24 hours a day, Monday through Saturday. Confirm the hours for your chosen service.", "Les pages voyage et finance indiquent des points de service ouverts 24h/24, du lundi au samedi. Confirmez les horaires du service choisi.") },
+      { Icon: Compass, title: c("A direct human connection", "Un contact humain direct"), text: c("Speak with SINAPI by telephone, email or at the two locations published for travel and financial services.", "Contactez SINAPI par téléphone, email ou dans les deux agences présentées pour le voyage et les services financiers.") },
+    ].map((item) => <div key={item.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-5 border-b border-foreground/15 py-6 first:pt-0"><div className="tactile-panel grid size-12 place-items-center rounded-xl"><item.Icon className="size-5 text-primary" /></div><div><h3 className="font-display text-2xl">{item.title}</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{item.text}</p></div></div>)}</div></div></section>
+
+    <section className="container-site grid items-center gap-10 py-16 md:py-24 lg:grid-cols-2"><Reveal className="relative pb-8 pr-8"><div className="aspect-[4/3] overflow-hidden rounded-2xl"><img src={office.url} alt={c("SINAPI travel team with an aircraft model", "L’équipe voyage SINAPI avec une maquette d’avion")} width="1000" height="750" loading="lazy" className="size-full object-cover" /></div><div className="tactile-panel absolute bottom-0 right-0 max-w-[75%] rounded-xl px-6 py-4"><p className="text-[10px] font-bold tracking-[0.18em] text-primary uppercase">SINAPI COMPANY</p><p className="mt-1 font-display text-2xl">{c("Your everyday connection.", "Votre connexion au quotidien.")}</p></div></Reveal><Reveal><p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">{c("Meet SINAPI", "Découvrez SINAPI")}</p><h2 className="mt-4 font-display text-5xl leading-tight">{c("Different expertise.", "Différentes expertises.")}<br /><em>{c("One shared identity.", "Une identité commune.")}</em></h2><p className="mt-5 text-base leading-8 text-muted-foreground">{c("SINAPI Company is a multiservice business in Burundi. Our redesigned service structure makes it easier to understand the company’s published activities, find a local contact and begin the right conversation.", "SINAPI Company est une entreprise multiservice au Burundi. Notre présentation vous permet de comprendre ses activités, de trouver un contact local et de commencer la bonne conversation.")}</p><TactileLink to="/about" variant="light" className="mt-7" arrow>{t("About SINAPI")}</TactileLink></Reveal></section>
+
+    <section className="relative isolate overflow-hidden bg-hero text-hero-foreground"><img src={waterfall.url} alt="" width="1200" height="800" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" /><div className="absolute inset-0 -z-10 bg-hero/80" /><div className="container-site flex flex-col items-start justify-between gap-8 py-16 sm:flex-row sm:items-center md:py-24"><div><p className="text-xs font-bold tracking-[0.18em] text-gold uppercase">{c("Stay connected", "Restons connectés")}</p><h2 className="mt-4 font-display text-5xl sm:text-6xl">{c("The conversation", "La conversation")}<br /><em>{c("continues.", "continue.")}</em></h2><p className="mt-4 max-w-md text-sm leading-7 text-hero-muted">{c("Follow the official SINAPI accounts for updates from the company. No recreated posts. Just the real connection.", "Suivez les comptes officiels SINAPI pour les actualités de l’entreprise. Aucun faux contenu, seulement le contact authentique.")}</p></div><div className="flex flex-wrap gap-4"><a href={contactDetails.instagram} target="_blank" rel="noreferrer" className="tactile-button border-hero-foreground/20 bg-background text-foreground"><Instagram className="size-4" />Instagram<ArrowUpRight className="size-4" /></a><a href={contactDetails.facebook} target="_blank" rel="noreferrer" className="tactile-button border-hero-foreground/20 bg-background text-foreground"><Facebook className="size-4" />Facebook<ArrowUpRight className="size-4" /></a></div></div></section>
+
+    <section className="container-site flex flex-col items-start justify-between gap-7 py-16 sm:flex-row sm:items-center md:py-20"><div><p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">{c("Your next step", "Votre prochaine étape")}</p><h2 className="mt-3 font-display text-4xl sm:text-5xl">{c("Where will your route begin?", "Où commence votre chemin ?")}</h2></div><TactileLink to="/contact" arrow>{t("Start an enquiry")}</TactileLink></section>
+  </>;
 }

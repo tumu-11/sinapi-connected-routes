@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Outlet, Link, createRootRouteWithContext, useRouter, useRouterState, HeadContent, Scripts, ScrollRestoration, type ErrorComponentProps } from "@tanstack/react-router";
+import { Outlet, Link, createRootRouteWithContext, useRouter, useRouterState, HeadContent, Scripts, retainSearchParams, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import appCss from "../styles.css?url";
@@ -7,6 +7,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Preloader } from "@/components/preloader";
+import { LanguageProvider } from "@/lib/language";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
 function NotFoundComponent() {
@@ -21,6 +22,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  validateSearch: (search: Record<string, unknown>): { lang?: string } => typeof search["lang"] === "string" ? { lang: search["lang"] } : {},
+  search: { middlewares: [retainSearchParams(["lang"])] },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -42,7 +45,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  return <html lang="en"><head><HeadContent /></head><body>{children}<ScrollRestoration /><Scripts /></body></html>;
+  return <html lang="en"><head><HeadContent /></head><body>{children}<Scripts /></body></html>;
 }
 
 function RootComponent() {
@@ -50,7 +53,7 @@ function RootComponent() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const reduced = useReducedMotion();
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={queryClient}><LanguageProvider>
       <a href="#main-content" className="fixed left-4 top-3 z-[110] -translate-y-24 rounded-md bg-background px-4 py-3 font-bold text-foreground shadow-lg focus:translate-y-0">Skip to content</a>
       <Preloader />
       <SiteHeader />
@@ -59,6 +62,6 @@ function RootComponent() {
       </motion.main>
       <SiteFooter />
       <FloatingWhatsApp />
-    </QueryClientProvider>
+    </LanguageProvider></QueryClientProvider>
   );
 }

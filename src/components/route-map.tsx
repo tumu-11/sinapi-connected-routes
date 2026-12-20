@@ -32,7 +32,7 @@ export function RouteMap() {
   return (
     <motion.div
       className="relative mx-auto w-full max-w-[42rem]"
-      style={reduced ? undefined : { x, y }}
+      style={reduced ? {} : { x, y }}
       onPointerMove={(event) => {
         if (reduced || event.pointerType !== "mouse" || window.innerWidth < 1024) return;
         const bounds = event.currentTarget.getBoundingClientRect();

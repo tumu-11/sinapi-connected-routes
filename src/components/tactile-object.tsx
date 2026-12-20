@@ -11,7 +11,7 @@ export function TactileObject({ service, compact = false }: { service: ServiceId
   return (
     <motion.div
       data-service={service}
-      whileHover={reduced ? undefined : { y: -5, rotate: service === "logistics" ? 1 : -1 }}
+      whileHover={reduced ? {} : { y: -5, rotate: service === "logistics" ? 1 : -1 }}
       transition={{ duration: 0.18, ease: "easeOut" }}
       className={cn("tactile-panel paper-texture relative mx-auto w-full max-w-sm overflow-hidden text-foreground", compact ? "rounded-xl p-4" : "rounded-2xl p-6", service === "logistics" && "rotate-2", service === "recruitment" && "-rotate-1")}
       aria-hidden="true"

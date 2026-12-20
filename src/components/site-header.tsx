@@ -5,6 +5,7 @@ import { BrandLogo } from "./brand";
 import { TactileLink } from "./tactile-link";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import type { AppPath } from "@/lib/content";
+import { LanguageSwitcher, useLanguage } from "@/lib/language";
 import { cn } from "@/lib/utils";
 
 const navigation: { label: string; to: AppPath }[] = [
@@ -16,6 +17,7 @@ const navigation: { label: string; to: AppPath }[] = [
 ];
 
 export function SiteHeader() {
+  const { t } = useLanguage();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isActive = (to: AppPath) => to === "/" ? pathname === "/" : to === "/services" ? pathname.startsWith("/services") : pathname === to;
 
@@ -30,13 +32,13 @@ export function SiteHeader() {
               return (
                 <li key={item.to} className="relative">
                   {active ? <motion.span layoutId="active-navigation" className="absolute inset-0 rounded-full bg-card shadow-xs" transition={{ duration: 0.28, ease: "easeOut" }} /> : null}
-                  <Link to={item.to} aria-current={active ? "page" : undefined} className={cn("relative z-10 flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors duration-150", active ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>{item.label}</Link>
+                  <Link to={item.to} aria-current={active ? "page" : undefined} className={cn("relative z-10 flex min-h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors duration-150", active ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>{t(item.label)}</Link>
                 </li>
               );
             })}
           </ul>
         </nav>
-        <div className="hidden lg:block"><TactileLink to="/contact" arrow>Start an enquiry</TactileLink></div>
+        <div className="flex items-center gap-3"><LanguageSwitcher /><div className="hidden lg:block"><TactileLink to="/contact" arrow>{t("Start an enquiry")}</TactileLink></div></div>
         <Sheet>
           <SheetTrigger asChild>
             <button type="button" className="tactile-button size-12 bg-card p-0 lg:hidden" aria-label="Open navigation"><Menu className="size-5" /></button>
@@ -51,7 +53,7 @@ export function SiteHeader() {
                     <li key={item.to}>
                       <SheetClose asChild>
                         <Link to={item.to} className="group flex min-h-14 items-center justify-between gap-4 py-3 text-lg font-semibold text-hero-foreground">
-                          <span className="flex items-center gap-4"><span className="text-[10px] tracking-widest text-hero-muted">0{index + 1}</span>{item.label}</span>
+                          <span className="flex items-center gap-4"><span className="text-[10px] tracking-widest text-hero-muted">0{index + 1}</span>{t(item.label)}</span>
                           <ArrowUpRight className="size-4 text-gold transition-transform duration-150 group-hover:translate-x-0.5" />
                         </Link>
                       </SheetClose>
