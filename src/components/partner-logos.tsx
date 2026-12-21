@@ -14,9 +14,9 @@ export function PartnerLogos({ items, className, eager = false }: { items: Partn
       transition={{ duration: 0.32, delay: reduced ? 0 : index * 0.045, ease: "easeOut" }}
       whileHover={reduced ? undefined : { y: -4, scale: 1.025 }}
       whileTap={{ scale: 0.98 }}
-      className="grid h-14 w-40 shrink-0 place-items-center rounded-lg border border-foreground/10 bg-card px-3 shadow-xs transition-shadow duration-200 hover:border-primary/25 hover:shadow-lg"
+      className="grid h-16 w-44 shrink-0 place-items-center rounded-lg border border-foreground/10 bg-card px-3 shadow-xs transition-shadow duration-200 hover:border-primary/25 hover:shadow-lg"
     >
-      <img src={partner.image.url} alt={duplicate ? "" : `${partner.name} logo`} width="120" height="42" loading={eager ? "eager" : "lazy"} className="max-h-10 max-w-28 object-contain" />
+      <img src={partner.image.url} alt={duplicate ? "" : `${partner.name} logo`} width="144" height="48" loading={eager ? "eager" : "lazy"} className="h-12 w-36 object-contain" />
     </motion.div>
   );
 
