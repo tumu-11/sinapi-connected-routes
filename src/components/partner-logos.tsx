@@ -31,7 +31,7 @@ export function PartnerLogos({ items, className, eager = false }: { items: Partn
         loading={eager ? "eager" : "lazy"}
         className={cn(
           "h-12 w-36 object-contain",
-          enlargedPartnerNames.has(partner.name) && "scale-[1.32]",
+          enlargedPartnerNames.has(partner.name) && "scale-[1.22]",
         )}
       />
     </motion.div>

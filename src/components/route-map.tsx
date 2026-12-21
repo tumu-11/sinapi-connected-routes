@@ -106,7 +106,7 @@ export function RouteMap() {
       <motion.div key={active.id} data-service={active.id} initial={reduced ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }} className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl border border-hero-foreground/12 bg-hero-foreground/[0.045] p-4" aria-live="polite">
         <div className="min-w-0" data-service={active.id}>
           <div className="mb-1 flex items-center gap-2 text-xs font-bold tracking-wider text-hero-muted uppercase"><span className="h-px w-5 bg-service" />{active.tagline}</div>
-          <p className="line-clamp-2 text-sm leading-relaxed text-hero-foreground">{active.summary}</p>
+          <p className="text-sm leading-relaxed text-hero-foreground">{active.summary}</p>
         </div>
         <TactileLink to={active.route} variant="light" className="size-12 shrink-0 rounded-full p-0" arrow={false}>
           <span className="sr-only">Explore {active.name}</span><ArrowRight className="size-5" aria-hidden="true" />

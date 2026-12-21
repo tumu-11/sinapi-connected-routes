@@ -48,9 +48,9 @@ export function ServicePage({ service: original }: { service: Service }) {
     <div data-service={service.id}>
       <section className="overflow-hidden bg-hero text-hero-foreground">
         <div className="container-site grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
-          <motion.div initial={reduced ? false : { opacity: 0, x: service.id === "logistics" ? 18 : -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} className={service.id === "logistics" ? "lg:order-2" : ""}>
+          <motion.div initial={reduced ? false : { opacity: 0, x: service.id === "logistics" ? 18 : -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} className={`min-w-0 ${service.id === "logistics" ? "lg:order-2" : ""}`}>
             <div className="flex items-center gap-4"><span className="font-display text-2xl text-service">{service.number}</span><svg viewBox="0 0 190 125" className="h-16 w-28" aria-hidden="true"><path d={routePaths[service.id]} fill="none" stroke="var(--service-accent)" strokeWidth="2" strokeLinecap="round" /><circle cx="20" cy={service.id === "travel" ? 20 : service.id === "recruitment" ? 100 : service.id === "financial" ? 80 : 25} r="4" fill="var(--service-accent)" /></svg><span className="text-xs font-bold tracking-[0.18em] text-hero-muted uppercase">{t("Connected route")}</span></div>
-            <h1 className="mt-5 font-display text-6xl leading-[0.92] tracking-[-0.025em] sm:text-7xl">{service.name}</h1>
+            <h1 className="mt-5 break-words font-display text-[clamp(2.65rem,14vw,4.5rem)] leading-[0.92] tracking-[-0.025em]">{service.name}</h1>
             <p className="mt-5 font-display text-3xl italic text-gold">{service.tagline}</p>
             <p className="mt-5 max-w-xl text-base leading-8 text-hero-muted">{service.introduction}</p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -58,7 +58,7 @@ export function ServicePage({ service: original }: { service: Service }) {
               <a href="#service-options" className="tactile-button border-hero-foreground/25 bg-transparent text-hero-foreground shadow-none">{t("View options")}<ArrowRight className="size-4" /></a>
             </div>
           </motion.div>
-          <motion.div initial={reduced ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: reduced ? 0 : 0.08 }} className={`relative mx-auto w-full max-w-xl ${service.id === "logistics" ? "lg:order-1" : ""}`}>
+          <motion.div initial={reduced ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: reduced ? 0 : 0.08 }} className={`relative mx-auto min-w-0 w-full max-w-xl ${service.id === "logistics" ? "lg:order-1" : ""}`}>
             <div className={`relative overflow-hidden rounded-[1.75rem] border border-hero-foreground/15 shadow-2xl ${service.id === "telecom" ? "aspect-[4/4.4]" : "aspect-[4/3.4]"}`}>
               <img src={service.image.url} alt={service.imageAlt} width="1000" height="850" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
               <div className="absolute inset-0 bg-linear-to-t from-hero/65 via-transparent to-transparent" />
@@ -124,7 +124,7 @@ export function ServicePage({ service: original }: { service: Service }) {
 
       <section className="bg-secondary/45">
         <Link to={next.route} className="container-site group flex min-h-44 items-center justify-between gap-6 py-10" data-service={next.id}>
-          <div><p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">{t("Follow the next route")}</p><h2 className="mt-2 font-display text-4xl sm:text-5xl">{t(next.name)}</h2></div>
+          <div className="min-w-0"><p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">{t("Follow the next route")}</p><h2 className="mt-2 break-words font-display text-4xl sm:text-5xl">{t(next.name)}</h2></div>
           <span className="grid size-14 shrink-0 place-items-center rounded-full bg-service text-primary-foreground shadow-md transition-transform duration-150 group-hover:translate-x-1"><ArrowRight className="size-6" /></span>
         </Link>
       </section>
