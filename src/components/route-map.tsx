@@ -1,3 +1,5 @@
+import { localizeService } from "@/lib/service-translations";
+import { useLanguage } from "@/lib/language";
 import { useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -21,8 +23,9 @@ const paths: Record<ServiceId, string> = {
 };
 
 export function RouteMap() {
+  const { language, t } = useLanguage();
   const [activeId, setActiveId] = useState<ServiceId>("travel");
-  const active = getService(activeId);
+  const active = localizeService(getService(activeId), language);
   const reduced = useReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -66,7 +69,7 @@ export function RouteMap() {
             <circle cx="360" cy="290" r="63" fill="var(--hero)" stroke="var(--gold)" strokeWidth="1.5" />
             <circle cx="360" cy="290" r="52" fill="var(--hero-foreground)" fillOpacity="0.04" />
             <path d="M330 310C347 310 342 271 360 271C378 271 373 310 390 310M360 271V245M350 256L360 244L370 256" fill="none" stroke="var(--hero-foreground)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <text x="360" y="337" textAnchor="middle" fill="var(--hero-foreground)" fontSize="13" fontWeight="700" letterSpacing="4">SINAPI</text>
+            <text x="360" y="337" textAnchor="middle" fill="var(--hero-foreground)" fontSize="13" fontWeight="700" letterSpacing="4">{t("SINAPI")}</text>
           </motion.g>
           {services.map((service) => {
             const node = nodes[service.id];
@@ -77,7 +80,7 @@ export function RouteMap() {
                 data-service={service.id}
                 role="button"
                 tabIndex={0}
-                aria-label={`Preview ${service.name}`}
+                aria-label={`Preview ${t(service.name)}`}
                 aria-pressed={selected}
                 className="cursor-pointer text-service focus:outline-none"
                 onPointerEnter={(event) => { if (event.pointerType === "mouse") setActiveId(service.id); }}
@@ -93,7 +96,7 @@ export function RouteMap() {
                 <circle cx={node.x} cy={node.y} r="34" fill="transparent" />
                 <motion.circle cx={node.x} cy={node.y} r={selected ? 15 : 11} fill="var(--hero)" stroke="var(--service-accent)" strokeWidth={selected ? 5 : 3} animate={{ scale: selected ? 1.08 : 1 }} transition={{ duration: 0.16 }} />
                 <circle cx={node.x} cy={node.y} r="4" fill="var(--service-accent)" />
-                <text x={node.x} y={node.y + 40} textAnchor={node.anchor} fill="var(--hero-foreground)" fontSize="16" fontWeight={selected ? 750 : 550}>{service.name}</text>
+                <text x={node.x} y={node.y + 40} textAnchor={node.anchor} fill="var(--hero-foreground)" fontSize="16" fontWeight={selected ? 750 : 550}>{t(service.name)}</text>
                 <text x={node.x} y={node.y + 59} textAnchor={node.anchor} fill="var(--hero-muted)" fontSize="10" letterSpacing="2">ROUTE {service.number}</text>
               </g>
             );

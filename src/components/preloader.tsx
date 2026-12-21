@@ -1,3 +1,4 @@
+import { useLanguage } from "@/lib/language";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BrandMark } from "./brand";
@@ -11,6 +12,7 @@ const paths = [
 ];
 
 export function Preloader() {
+  const { t } = useLanguage();
   const reduced = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
@@ -56,7 +58,7 @@ export function Preloader() {
             </svg>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.38, duration: 0.2 }} className="-mt-4 flex items-center justify-center gap-3">
               <BrandMark className="size-9 text-primary" />
-              <span className="font-display text-3xl tracking-wide">Connected routes</span>
+              <span className="font-display text-3xl tracking-wide">{t("Connected routes")}</span>
             </motion.div>
             <button type="button" className="mt-8 min-h-11 px-4 text-xs font-bold tracking-[0.18em] text-hero-muted uppercase underline decoration-current underline-offset-8" onClick={() => setVisible(false)} autoFocus>
               Skip introduction

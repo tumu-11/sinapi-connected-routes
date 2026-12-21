@@ -1,3 +1,5 @@
+import { localizeService } from "@/lib/service-translations";
+import { useLanguage } from "@/lib/language";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, Info } from "lucide-react";
@@ -34,7 +36,9 @@ const faqs: Partial<Record<ServiceId, { question: string; answer: string }[]>> =
   ],
 };
 
-export function ServicePage({ service }: { service: Service }) {
+export function ServicePage({ service: original }: { service: Service }) {
+  const { language, t } = useLanguage();
+  const service = localizeService(original, language);
   const reduced = useReducedMotion();
   const index = services.findIndex((item) => item.id === service.id);
   const next = services[(index + 1) % services.length] ?? services[0]!;
@@ -45,13 +49,13 @@ export function ServicePage({ service }: { service: Service }) {
       <section className="overflow-hidden bg-hero text-hero-foreground">
         <div className="container-site grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
           <motion.div initial={reduced ? false : { opacity: 0, x: service.id === "logistics" ? 18 : -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.45, ease: "easeOut" }} className={service.id === "logistics" ? "lg:order-2" : ""}>
-            <div className="flex items-center gap-4"><span className="font-display text-2xl text-service">{service.number}</span><svg viewBox="0 0 190 125" className="h-16 w-28" aria-hidden="true"><path d={routePaths[service.id]} fill="none" stroke="var(--service-accent)" strokeWidth="2" strokeLinecap="round" /><circle cx="20" cy={service.id === "travel" ? 20 : service.id === "recruitment" ? 100 : service.id === "financial" ? 80 : 25} r="4" fill="var(--service-accent)" /></svg><span className="text-xs font-bold tracking-[0.18em] text-hero-muted uppercase">Connected route</span></div>
+            <div className="flex items-center gap-4"><span className="font-display text-2xl text-service">{service.number}</span><svg viewBox="0 0 190 125" className="h-16 w-28" aria-hidden="true"><path d={routePaths[service.id]} fill="none" stroke="var(--service-accent)" strokeWidth="2" strokeLinecap="round" /><circle cx="20" cy={service.id === "travel" ? 20 : service.id === "recruitment" ? 100 : service.id === "financial" ? 80 : 25} r="4" fill="var(--service-accent)" /></svg><span className="text-xs font-bold tracking-[0.18em] text-hero-muted uppercase">{t("Connected route")}</span></div>
             <h1 className="mt-5 font-display text-6xl leading-[0.92] tracking-[-0.025em] sm:text-7xl">{service.name}</h1>
             <p className="mt-5 font-display text-3xl italic text-gold">{service.tagline}</p>
             <p className="mt-5 max-w-xl text-base leading-8 text-hero-muted">{service.introduction}</p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <Link to="/contact" search={{ service: service.id }} className="tactile-button bg-background text-foreground">Enquire about this service <ArrowUpRight className="size-4" /></Link>
-              <a href="#service-options" className="tactile-button border-hero-foreground/25 bg-transparent text-hero-foreground shadow-none">View options <ArrowRight className="size-4" /></a>
+              <Link to="/contact" search={{ service: service.id }} className="tactile-button bg-background text-foreground">{t("Enquire about this service")}<ArrowUpRight className="size-4" /></Link>
+              <a href="#service-options" className="tactile-button border-hero-foreground/25 bg-transparent text-hero-foreground shadow-none">{t("View options")}<ArrowRight className="size-4" /></a>
             </div>
           </motion.div>
           <motion.div initial={reduced ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: reduced ? 0 : 0.08 }} className={`relative mx-auto w-full max-w-xl ${service.id === "logistics" ? "lg:order-1" : ""}`}>
@@ -68,13 +72,13 @@ export function ServicePage({ service }: { service: Service }) {
       <section id="service-options" className="container-site py-16 md:py-24">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal>
-            <p className="text-xs font-bold tracking-[0.18em] text-service uppercase">Who it is for</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">A clear starting point.</h2>
+            <p className="text-xs font-bold tracking-[0.18em] text-service uppercase">{t("Who it is for")}</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">{t("A clear starting point.")}</h2>
             <p className="mt-5 text-base leading-8 text-muted-foreground">{service.audience}</p>
             <div className="mt-8 hidden lg:block"><TactileObject service={service.id} /></div>
           </Reveal>
           <Reveal>
-            <h3 className="font-display text-3xl">Published service options</h3>
+            <h3 className="font-display text-3xl">{t("Published service options")}</h3>
             <ul className="mt-6 border-t">
               {service.offerings.map((offering, itemIndex) => <li key={offering} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b py-5"><span className="mt-0.5 grid size-7 place-items-center rounded-full bg-service text-xs font-bold text-primary-foreground"><Check className="size-3.5" /></span><span className="leading-7">{offering}</span><span className="sr-only">{itemIndex + 1}</span></li>)}
             </ul>
@@ -84,7 +88,7 @@ export function ServicePage({ service }: { service: Service }) {
 
       <section className="border-y bg-muted/55">
         <div className="container-site py-16 md:py-24">
-          <Reveal className="max-w-2xl"><p className="text-xs font-bold tracking-[0.18em] text-service uppercase">Your route through the service</p><h2 className="mt-4 font-display text-4xl sm:text-5xl">From enquiry to next step.</h2></Reveal>
+          <Reveal className="max-w-2xl"><p className="text-xs font-bold tracking-[0.18em] text-service uppercase">{t("Your route through the service")}</p><h2 className="mt-4 font-display text-4xl sm:text-5xl">{t("From enquiry to next step.")}</h2></Reveal>
           <div className="relative mt-12 grid gap-0 md:grid-cols-3 md:gap-8">
             <div className="absolute left-5 top-5 h-[calc(100%-2.5rem)] w-px bg-service/35 md:left-[8%] md:top-5 md:h-px md:w-[84%]" />
             {service.process.map((step, stepIndex) => (
@@ -99,28 +103,28 @@ export function ServicePage({ service }: { service: Service }) {
 
       {service.id === "travel" || service.id === "financial" ? (
         <section className="container-site py-16 md:py-20">
-          <Reveal><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><p className="text-xs font-bold tracking-[0.18em] text-service uppercase">Published relationships</p><h2 className="mt-3 font-display text-4xl">{service.id === "travel" ? "Airlines shown by SINAPI." : "Banking and payment services."}</h2></div><p className="max-w-md text-sm leading-6 text-muted-foreground">These names and images come from SINAPI’s current website. Availability and commercial terms require direct confirmation.</p></div><PartnerLogos items={service.id === "travel" ? airlines : financialPartners} className="mt-8" /></Reveal>
+          <Reveal><div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"><div><p className="text-xs font-bold tracking-[0.18em] text-service uppercase">{t("Published relationships")}</p><h2 className="mt-3 font-display text-4xl">{service.id === "travel" ? "Airlines shown by SINAPI." : "Banking and payment services."}</h2></div><p className="max-w-md text-sm leading-6 text-muted-foreground">{t("These names and images come from SINAPI’s current website. Availability and commercial terms require direct confirmation.")}</p></div><PartnerLogos items={service.id === "travel" ? airlines : financialPartners} className="mt-8" /></Reveal>
         </section>
       ) : null}
 
       {serviceFaqs.length ? (
         <section className="container-site grid gap-10 py-16 md:py-24 lg:grid-cols-[0.75fr_1.25fr]">
-          <Reveal><p className="text-xs font-bold tracking-[0.18em] text-service uppercase">Useful answers</p><h2 className="mt-4 font-display text-4xl sm:text-5xl">Before you begin.</h2></Reveal>
+          <Reveal><p className="text-xs font-bold tracking-[0.18em] text-service uppercase">{t("Useful answers")}</p><h2 className="mt-4 font-display text-4xl sm:text-5xl">{t("Before you begin.")}</h2></Reveal>
           <Accordion type="single" collapsible className="w-full border-t">
-            {serviceFaqs.map((faq, faqIndex) => <AccordionItem key={faq.question} value={`faq-${faqIndex}`} className="border-b"><AccordionTrigger className="min-h-16 py-5 text-left text-base font-bold hover:no-underline">{faq.question}</AccordionTrigger><AccordionContent className="pb-6 text-base leading-7 text-muted-foreground">{faq.answer}</AccordionContent></AccordionItem>)}
+            {serviceFaqs.map((faq, faqIndex) => <AccordionItem key={t(faq.question)} value={`faq-${faqIndex}`} className="border-b"><AccordionTrigger className="min-h-16 py-5 text-left text-base font-bold hover:no-underline">{t(faq.question)}</AccordionTrigger><AccordionContent className="pb-6 text-base leading-7 text-muted-foreground">{t(faq.answer)}</AccordionContent></AccordionItem>)}
           </Accordion>
         </section>
       ) : null}
 
       <section className="container-site pb-16 md:pb-24">
         <div className="rounded-2xl border border-service/30 bg-service/8 p-6 sm:p-8">
-          <div className="flex items-start gap-4"><Info className="mt-1 size-5 shrink-0 text-service" /><div><h2 className="font-display text-2xl">Details awaiting confirmation</h2><ul className="mt-4 grid gap-2 text-sm leading-6 text-muted-foreground sm:grid-cols-2">{service.confirm.map((item) => <li key={item}><strong className="text-foreground">[TO CONFIRM]</strong> {item}</li>)}</ul></div></div>
+          <div className="flex items-start gap-4"><Info className="mt-1 size-5 shrink-0 text-service" /><div><h2 className="font-display text-2xl">{t("Details awaiting confirmation")}</h2><ul className="mt-4 grid gap-2 text-sm leading-6 text-muted-foreground sm:grid-cols-2">{service.confirm.map((item) => <li key={item}><strong className="text-foreground">{t("[TO CONFIRM]")}</strong> {item}</li>)}</ul></div></div>
         </div>
       </section>
 
       <section className="bg-secondary/45">
         <Link to={next.route} className="container-site group flex min-h-44 items-center justify-between gap-6 py-10" data-service={next.id}>
-          <div><p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">Follow the next route</p><h2 className="mt-2 font-display text-4xl sm:text-5xl">{next.name}</h2></div>
+          <div><p className="text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">{t("Follow the next route")}</p><h2 className="mt-2 font-display text-4xl sm:text-5xl">{t(next.name)}</h2></div>
           <span className="grid size-14 shrink-0 place-items-center rounded-full bg-service text-primary-foreground shadow-md transition-transform duration-150 group-hover:translate-x-1"><ArrowRight className="size-6" /></span>
         </Link>
       </section>
