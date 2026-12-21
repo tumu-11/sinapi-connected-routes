@@ -1,10 +1,11 @@
 import type { Service, ServiceId } from "./content";
 import type { Language } from "./language";
-const french: Record<ServiceId, Pick<Service, "name" | "navName" | "tagline" | "summary" | "introduction" | "audience" | "offerings" | "process" | "confirm" | "imageAlt">> = {
+const french: Record<ServiceId, Pick<Service, "name" | "navName" | "tagline" | "summary" | "introduction" | "mission" | "audience" | "offerings" | "process" | "confirm" | "imageAlt">> = {
  travel: {
   name: "Tours & Voyage", navName: "Voyage", tagline: "Votre voyage, accompagné avec attention.",
   summary: "Réservation et achat de billets, transport vers l’aéroport et assistance visa, avec une disponibilité annoncée 24h/24.",
   introduction: "SINAPI Travel présente un accompagnement personnalisé pour les réservations, l’achat de billets, le transport vers l’aéroport et l’assistance visa. Le site existant présente aussi des destinations remarquables au Burundi.",
+  mission: "Notre mission pour Tours & Voyage est d’offrir des services de voyage accessibles, fiables et de haute qualité à tous nos clients.",
   audience: "Les voyageurs qui souhaitent une assistance pour leurs billets, les déplacements à l’aéroport, les formalités de visa ou la découverte du Burundi.",
   offerings: ["Réservation de billets", "Achat de billets avec conseils personnalisés", "Transport vers l’aéroport", "Assistance visa", "Assistance voyage annoncée 24h/24"],
   process: [{title:"Parlez-nous de votre voyage",text:"Indiquez votre destination et l’assistance souhaitée dans le formulaire ou par téléphone."},{title:"Confirmez les détails",text:"Les options de billet, de transport ou d’assistance visa sont à confirmer avec vous avant de poursuivre."},{title:"Finalisez votre réservation",text:"Le site existant invite les voyageurs à contacter SINAPI ou à se rendre dans ses agences publiées."}],

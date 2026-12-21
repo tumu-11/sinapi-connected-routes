@@ -34,6 +34,7 @@ export interface Service {
   tagline: string;
   summary: string;
   introduction: string;
+  mission?: string;
   audience: string;
   offerings: string[];
   process: { title: string; text: string }[];
@@ -53,6 +54,7 @@ export const services: Service[] = [
     tagline: "Your journey, thoughtfully assisted.",
     summary: "Ticket reservations and purchases, airport transport and visa assistance, with travel support published as available 24 hours a day.",
     introduction: "SINAPI Travel presents a personalised travel-assistance service for reservations, ticket purchases, airport transport and visa support. The existing website also introduces notable destinations across Burundi.",
+    mission: "Our mission for Tours & Travel is to offer accessible, reliable and high-quality travel services to all our clients.",
     audience: "Travellers who want direct assistance with tickets, airport transport, visa formalities or discovering destinations in Burundi.",
     offerings: ["Ticket reservations", "Ticket purchases with personalised guidance", "Transport to the airport", "Visa assistance", "Travel assistance published as available 24/24"],
     process: [

@@ -53,6 +53,7 @@ export function ServicePage({ service: original }: { service: Service }) {
             <h1 className="mt-5 break-words font-display text-[clamp(2.65rem,14vw,4.5rem)] leading-[0.92] tracking-[-0.025em]">{service.name}</h1>
             <p className="mt-5 font-display text-3xl italic text-gold">{service.tagline}</p>
             <p className="mt-5 max-w-xl text-base leading-8 text-hero-muted">{service.introduction}</p>
+            {service.mission ? <div className="mt-6 max-w-xl border-l-2 border-gold pl-5"><p className="text-xs font-bold tracking-[0.18em] text-gold uppercase">{t("Our mission")}</p><p className="mt-2 text-base leading-7 text-hero-muted">{service.mission}</p></div> : null}
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/contact" search={{ service: service.id }} className="tactile-button bg-background text-foreground">{t("Enquire about this service")}<ArrowUpRight className="size-4" /></Link>
               <a href="#service-options" className="tactile-button border-hero-foreground/25 bg-transparent text-hero-foreground shadow-none">{t("View options")}<ArrowRight className="size-4" /></a>
