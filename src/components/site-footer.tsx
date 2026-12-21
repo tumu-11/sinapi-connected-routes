@@ -4,10 +4,30 @@ import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-r
 import { BrandMark } from "./brand";
 import { contactDetails, services } from "@/lib/content";
 
+const footerRoutes = [
+  "var(--route-travel)",
+  "var(--route-logistics)",
+  "var(--route-financial)",
+  "var(--route-telecom)",
+  "var(--route-recruitment)",
+];
+
 export function SiteFooter() {
   const { t } = useLanguage();
   return (
-    <footer className="bg-hero text-hero-foreground">
+    <footer className="relative overflow-hidden bg-hero text-hero-foreground">
+      <svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" className="block h-10 w-full">
+        {footerRoutes.map((color, index) => (
+          <path
+            key={color}
+            d={`M0 ${6 + index * 7} H${520 + index * 20} L${560 + index * 20} 20 H1200`}
+            fill="none"
+            stroke={color}
+            strokeWidth="3"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
       <div className="container-site py-14 md:py-20">
         <div className="grid gap-12 border-b border-hero-foreground/15 pb-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr_1.1fr]">
           <div>
@@ -30,7 +50,18 @@ export function SiteFooter() {
           <div>
             <h2 className="text-xs font-bold tracking-[0.18em] text-gold uppercase">{t("Services")}</h2>
             <ul className="mt-5 space-y-3 text-sm text-hero-muted">
-              {services.map((service) => <li key={service.id}><Link className="inline-flex min-h-8 items-center hover:text-hero-foreground" to={service.route}>{t(service.name)}</Link></li>)}
+              {services.map((service) => (
+                <li key={service.id}>
+                  <Link className="group inline-flex min-h-8 items-center gap-3 hover:text-hero-foreground" to={service.route}>
+                    <span
+                      aria-hidden="true"
+                      className="h-[3px] w-5 shrink-0 rounded-full transition-transform duration-150 group-hover:scale-x-125"
+                      style={{ backgroundColor: `var(--route-${service.id})` }}
+                    />
+                    {t(service.name)}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>

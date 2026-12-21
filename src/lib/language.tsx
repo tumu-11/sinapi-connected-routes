@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { motion } from "motion/react";
 import { translations } from "./translations";
 
 export type Language = "en" | "fr";
@@ -13,5 +14,31 @@ export function useLanguage() { return useContext(LanguageContext); }
 export function LanguageSwitcher() {
   const { language } = useLanguage();
   const navigate = useNavigate();
-  return <div className="flex shrink-0 items-center rounded-full border bg-card p-1" aria-label="Website language">{(["en", "fr"] as const).map((lang) => <button key={lang} type="button" aria-label={lang === "en" ? "Read in English" : "Lire en français"} aria-pressed={language === lang} onClick={() => navigate({ to: ".", search: (previous) => ({ ...previous, lang }), resetScroll: false })} className={`min-h-9 min-w-10 rounded-full px-2 text-xs font-extrabold transition-colors ${language === lang ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>{lang.toUpperCase()}</button>)}</div>;
+  return (
+    <div className="flex shrink-0 items-center rounded-full border bg-card p-1 shadow-inner" aria-label="Website language">
+      {(["fr", "en"] as const).map((lang) => {
+        const active = language === lang;
+        return (
+          <motion.button
+            key={lang}
+            type="button"
+            aria-label={lang === "en" ? "Read in English" : "Lire en français"}
+            aria-pressed={active}
+            onClick={() => navigate({ to: ".", search: (previous) => ({ ...previous, lang }), resetScroll: false })}
+            whileTap={{ scale: 0.9 }}
+            className={`relative min-h-9 min-w-10 rounded-full px-2 text-xs font-extrabold transition-colors ${active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            {active ? (
+              <motion.span
+                layoutId="language-selection"
+                className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            ) : null}
+            <span className="relative z-10">{lang.toUpperCase()}</span>
+          </motion.button>
+        );
+      })}
+    </div>
+  );
 }

@@ -1,24 +1,18 @@
 import { useLanguage } from "@/lib/language";
 import { useState, type FormEvent } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
-import { CheckCircle2, LoaderCircle, Send } from "lucide-react";
-import { services, type ServiceId } from "@/lib/content";
+import { Send } from "lucide-react";
+import { contactDetails, services, type ServiceId } from "@/lib/content";
 import { enquirySchema } from "@/lib/enquiry-schema";
-import { submitEnquiry } from "@/lib/enquiry.functions";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const initialValues = { name: "", email: "", phone: "", message: "", trap: "" };
 
 export function EnquiryForm({ initialService }: { initialService?: ServiceId | undefined }) {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [service, setService] = useState<ServiceId | "general">(initialService ?? "general");
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
-  const [reference, setReference] = useState("");
-  const save = useServerFn(submitEnquiry);
-  const mutation = useMutation({ mutationFn: save });
 
   const update = (field: keyof typeof initialValues, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -40,32 +34,23 @@ export function EnquiryForm({ initialService }: { initialService?: ServiceId | u
       return;
     }
     setErrors({});
-    mutation.mutate(
-      { data: parsed.data },
-      {
-        onSuccess: (result) => {
-          if (result.ok) { setReference(result.id); setFormError(""); }
-          else setFormError(result.message);
-        },
-        onError: () => setFormError("The enquiry could not be sent. Your entries are still here; please try again or use the published contact links."),
-      },
-    );
+    const selected = services.find((item) => item.id === parsed.data.service)?.name ?? "General enquiry";
+    const whatsappMessage = [
+      `Hello SINAPI — ${selected}`,
+      "",
+      `Name: ${parsed.data.name}`,
+      `Email: ${parsed.data.email}`,
+      `Phone: ${parsed.data.phone || "Not supplied"}`,
+      "",
+      parsed.data.message,
+    ].join("\n");
+    const whatsappUrl = `${contactDetails.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`;
+    const opened = window.open(whatsappUrl, "_blank");
+    if (opened) opened.opener = null;
+    else setFormError("WhatsApp could not open. Please allow pop-ups or use the WhatsApp link directly.");
   };
 
-  if (reference) {
-    const selected = services.find((item) => item.id === service)?.name ?? "General enquiry";
-    return (
-      <div className="tactile-panel rounded-2xl p-8 text-center" role="status">
-        <CheckCircle2 className="mx-auto size-12 text-success" aria-hidden="true" />
-        <h2 className="mt-5 font-display text-4xl">{t("Your enquiry is stored.")}</h2>
-        <p className="mx-auto mt-3 max-w-md leading-7 text-muted-foreground">{language === "fr" ? "Votre message est reçu. Conservez cette référence :" : `Your ${selected.toLowerCase()} message has been received. Keep this reference for your records:`}</p>
-        <code className="mt-5 block rounded-lg bg-muted p-3 text-sm break-all">{reference}</code>
-        <button type="button" className="tactile-button mt-7 bg-primary text-primary-foreground" onClick={() => { setValues(initialValues); setReference(""); setService("general"); }}>{t("Send another enquiry")}</button>
-      </div>
-    );
-  }
-
-  const fieldError = (name: string) =>{t("errors[name] ?")}<p id={`${name}-error`} className="mt-1.5 text-sm font-semibold text-destructive" role="alert">{t(errors[name] ?? "")}</p> : null;
+  const fieldError = (name: string) => errors[name] ? <p id={`${name}-error`} className="mt-1.5 text-sm font-semibold text-destructive" role="alert">{t(errors[name])}</p> : null;
   const describedBy = (name: string) => errors[name] ? `${name}-error` : undefined;
 
   return (
@@ -105,10 +90,10 @@ export function EnquiryForm({ initialService }: { initialService?: ServiceId | u
       <div className="absolute left-[-10000px]" aria-hidden="true"><label htmlFor="company-site">{t("Leave this field empty")}</label><input id="company-site" tabIndex={-1} autoComplete="off" value={values.trap} onChange={(e) => update("trap", e.target.value)} /></div>
       {formError ? <p className="mt-5 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm font-semibold text-destructive" role="alert">{t(formError)}</p> : null}
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-sm text-xs leading-5 text-muted-foreground">{t("Your message is stored privately. Do not include passwords, PINs or full payment details.")}</p>
-        <button type="submit" disabled={mutation.isPending} className="tactile-button shrink-0 bg-primary text-primary-foreground disabled:cursor-wait disabled:opacity-65">
-          {mutation.isPending ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />{t(":")}<Send className="size-4" aria-hidden="true" />}
-          {t(mutation.isPending ? "Storing enquiry…" : "Send enquiry")}
+        <p className="max-w-sm text-xs leading-5 text-muted-foreground">{t("Your message opens in WhatsApp. Do not include passwords, PINs or full payment details.")}</p>
+        <button type="submit" className="tactile-button shrink-0 bg-primary text-primary-foreground">
+          <Send className="size-4" aria-hidden="true" />
+          {t("Send via WhatsApp")}
         </button>
       </div>
     </form>

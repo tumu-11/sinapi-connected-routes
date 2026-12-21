@@ -1,24 +1,26 @@
-import travelImage from "@/assets/tours-travel-team.webp.asset.json";
-import logisticsImage from "@/assets/logistics-assistance.webp.asset.json";
-import financialImage from "@/assets/financial-services-desk.webp.asset.json";
-import telecomImage from "@/assets/recharge-card-service.webp.asset.json";
-import recruitmentImage from "@/assets/recruitment-consultation.webp.asset.json";
-import rwandAir from "@/assets/rwandair.png.asset.json";
-import brusselsAirlines from "@/assets/brussels-airlines.png.asset.json";
-import kenyaAirways from "@/assets/kenya-airways.png.asset.json";
-import ethiopianAirlines from "@/assets/ethiopian-airlines.png.asset.json";
-import airTanzania from "@/assets/air-tanzania.png.asset.json";
-import crdb from "@/assets/crdb-bank.png.asset.json";
-import bancobu from "@/assets/bancobu-enoti.png.asset.json";
-import kcb from "@/assets/kcb-iwacu.png.asset.json";
-import ibbm from "@/assets/ibbm.png.asset.json";
-import pesaflash from "@/assets/pesaflash.png.asset.json";
-import xpress from "@/assets/xpress-point.png.asset.json";
-import lumicash from "@/assets/lumicash.png.asset.json";
-import ecocash from "@/assets/ecocash.png.asset.json";
-import ihela from "@/assets/ihela.png.asset.json";
-import cecm from "@/assets/cecm-akaravyo.png.asset.json";
-import sama from "@/assets/sama-money.png.asset.json";
+import travelImage from "@/assets/tours-travel-team.webp";
+import logisticsImage from "@/assets/logistics-assistance.webp";
+import financialImage from "@/assets/financial-services-desk.webp";
+import telecomImage from "@/assets/recharge-card-service.webp";
+import recruitmentImage from "@/assets/recruitment-consultation.webp";
+import rwandAir from "@/assets/rwandair.png";
+import brusselsAirlines from "@/assets/brussels-airlines.png";
+import kenyaAirways from "@/assets/kenya-airways.png";
+import ethiopianAirlines from "@/assets/ethiopian-airlines.png";
+import airTanzania from "@/assets/air-tanzania.png";
+import crdb from "@/assets/crdb-bank.png";
+import bancobu from "@/assets/bancobu-enoti.png";
+import kcb from "@/assets/kcb-iwacu.png";
+import ibbm from "@/assets/ibbm.png";
+import pesaflash from "@/assets/pesaflash.png";
+import xpress from "@/assets/xpress-point.png";
+import lumicash from "@/assets/lumicash.png";
+import ecocash from "@/assets/ecocash.png";
+import ihela from "@/assets/ihela.png";
+import cecm from "@/assets/cecm-akaravyo.png";
+import sama from "@/assets/sama-money.png";
+
+const asset = (url: string) => ({ url });
 
 export type ServiceId = "travel" | "logistics" | "financial" | "telecom" | "recruitment";
 export type AppPath = "/" | "/about" | "/services" | "/services/tours-travel" | "/services/logistics" | "/services/financial-services" | "/services/telecommunications" | "/services/recruitment" | "/network" | "/partners" | "/contact";
@@ -59,7 +61,7 @@ export const services: Service[] = [
       { title: "Complete your booking", text: "The existing website directs travellers to contact SINAPI or visit its published branches for reservations." },
     ],
     confirm: ["Airline fares and availability", "Visa eligibility and documentation requirements", "Airport-transfer coverage and prices", "The status of IATA accreditation shown by a logo on the current website"],
-    image: travelImage,
+    image: asset(travelImage),
     imageAlt: "A SINAPI travel team member at the ticket assistance desk",
     object: "Travel document",
   },
@@ -80,7 +82,7 @@ export const services: Service[] = [
       { title: "Collect or deposit", text: "You visit the service point to collect an available parcel or deposit your shipment." },
     ],
     confirm: ["Current DHL authorisation status and permission to use third-party marks", "Shipment sizes, destinations, prices and delivery times", "The branches offering this service"],
-    image: logisticsImage,
+    image: asset(logisticsImage),
     imageAlt: "A SINAPI team member assisting a customer at a service desk",
     object: "Shipment tag",
   },
@@ -101,7 +103,7 @@ export const services: Service[] = [
       { title: "Attend the service point", text: "Provider-specific transaction steps, identification and limits are confirmed at the point of service." },
     ],
     confirm: ["Transaction limits, fees and identification requirements", "The providers available at each branch", "Whether every published service is available at both listed branches"],
-    image: financialImage,
+    image: asset(financialImage),
     imageAlt: "A customer using SINAPI financial services with a team member",
     object: "Ledger card",
   },
@@ -122,7 +124,7 @@ export const services: Service[] = [
       { title: "Confirmed next steps", text: "A genuine order pathway will be added when SINAPI supplies the operating details." },
     ],
     confirm: ["Participating operators and denominations", "Wholesale prices and minimum order quantities", "Ordering, payment and fulfilment process", "Service locations and coverage"],
-    image: telecomImage,
+    image: asset(telecomImage),
     imageAlt: "A SINAPI team member presenting recharge cards to a customer",
     object: "Recharge card",
   },
@@ -143,32 +145,32 @@ export const services: Service[] = [
       { title: "No simulated applications", text: "A candidate database or application system will only be added when a genuine process and destination exist." },
     ],
     confirm: ["Employer and candidate service lists", "Recruitment sectors and geographic coverage", "Screening, placement and application steps", "Fees, required documents and enquiry owner"],
-    image: recruitmentImage,
+    image: asset(recruitmentImage),
     imageAlt: "A SINAPI recruitment team member working at a laptop",
     object: "Candidate file",
   },
 ];
 
 export const airlines = [
-  { name: "RwandAir", image: rwandAir },
-  { name: "Brussels Airlines", image: brusselsAirlines },
-  { name: "Kenya Airways", image: kenyaAirways },
-  { name: "Ethiopian Airlines", image: ethiopianAirlines },
-  { name: "Air Tanzania", image: airTanzania },
+  { name: "RwandAir", image: asset(rwandAir) },
+  { name: "Brussels Airlines", image: asset(brusselsAirlines) },
+  { name: "Kenya Airways", image: asset(kenyaAirways) },
+  { name: "Ethiopian Airlines", image: asset(ethiopianAirlines) },
+  { name: "Air Tanzania", image: asset(airTanzania) },
 ];
 
 export const financialPartners = [
-  { name: "CRDB Bank", image: crdb },
-  { name: "Bancobu eNoti", image: bancobu },
-  { name: "KCB Iwacu", image: kcb },
-  { name: "IBB Mobile+", image: ibbm },
-  { name: "PesaFlash", image: pesaflash },
-  { name: "Xpress Point", image: xpress },
-  { name: "Lumicash", image: lumicash },
-  { name: "EcoCash", image: ecocash },
-  { name: "iHela", image: ihela },
-  { name: "CECM Akaravyo", image: cecm },
-  { name: "Sama Money", image: sama },
+  { name: "CRDB Bank", image: asset(crdb) },
+  { name: "Bancobu eNoti", image: asset(bancobu) },
+  { name: "KCB Iwacu", image: asset(kcb) },
+  { name: "IBB Mobile+", image: asset(ibbm) },
+  { name: "PesaFlash", image: asset(pesaflash) },
+  { name: "Xpress Point", image: asset(xpress) },
+  { name: "Lumicash", image: asset(lumicash) },
+  { name: "EcoCash", image: asset(ecocash) },
+  { name: "iHela", image: asset(ihela) },
+  { name: "CECM Akaravyo", image: asset(cecm) },
+  { name: "Sama Money", image: asset(sama) },
 ];
 
 export const contactDetails = {

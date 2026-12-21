@@ -1,4 +1,4 @@
-import logo from "@/assets/sinapi-logo.png.asset.json";
+import logo from "@/assets/sinapi-logo.png";
 import { cn } from "@/lib/utils";
 
 export function BrandMark({ className }: { className?: string }) {
@@ -14,5 +14,5 @@ export function BrandMark({ className }: { className?: string }) {
 }
 
 export function BrandLogo({ className }: { className?: string }) {
-  return <img src={logo.url} alt="SINAPI Company" width="174" height="74" className={cn("h-14 w-auto object-contain", className)} />;
+  return <img src={logo} alt="SINAPI Company" width="174" height="74" className={cn("h-12 w-auto object-contain sm:h-14", className)} />;
 }
