@@ -3,6 +3,13 @@ import { motion, useReducedMotion } from "motion/react";
 
 interface Partner { name: string; image: { url: string } }
 
+const enlargedPartnerNames = new Set([
+  "Bancobu eNoti",
+  "IBB Mobile+",
+  "Xpress Point",
+  "CECM Akaravyo",
+]);
+
 export function PartnerLogos({ items, className, eager = false }: { items: Partner[]; className?: string; eager?: boolean }) {
   const reduced = useReducedMotion();
   const renderPartner = (partner: Partner, index: number, duplicate: boolean) => (
@@ -16,7 +23,17 @@ export function PartnerLogos({ items, className, eager = false }: { items: Partn
       whileTap={{ scale: 0.98 }}
       className="grid h-16 w-44 shrink-0 place-items-center rounded-lg border border-foreground/10 bg-card px-3 shadow-xs transition-shadow duration-200 hover:border-primary/25 hover:shadow-lg"
     >
-      <img src={partner.image.url} alt={duplicate ? "" : `${partner.name} logo`} width="144" height="48" loading={eager ? "eager" : "lazy"} className="h-12 w-36 object-contain" />
+      <img
+        src={partner.image.url}
+        alt={duplicate ? "" : `${partner.name} logo`}
+        width="144"
+        height="48"
+        loading={eager ? "eager" : "lazy"}
+        className={cn(
+          "h-12 w-36 object-contain",
+          enlargedPartnerNames.has(partner.name) && "scale-[1.32]",
+        )}
+      />
     </motion.div>
   );
 
